@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERA — Skin Nourish</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sky: #c8dff0;
+    --sky-light: #ddeef8;
+    --sky-dark: #a8c8e0;
+    --green: #2d6e3e;
+    --green-dark: #1a4a28;
+    --cream: #f5f0e8;
+    --charcoal: #1a1a1a;
+    --text-muted: #6b7280;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--sky);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--green-dark);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.6;
+  }
+  body:hover .cursor, body:hover .cursor-ring { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: transparent;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--green);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links li:first-child a { color: var(--green); }
+  .nav-links li:first-child a::after { width: 100%; }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-icon {
+    width: 18px; height: 18px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-icon:hover { opacity: 1; }
+  .nav-profile {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-profile:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(160deg, var(--sky-light) 0%, var(--sky) 50%, var(--sky-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(100px, 18vw, 240px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: bgTextReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    user-select: none;
+  }
+  @keyframes bgTextReveal {
+    from { opacity: 0; letter-spacing: 0.25em; }
+    to { opacity: 1; letter-spacing: 0.05em; }
+  }
+
+  .hero-product {
+    position: relative;
+    z-index: 10;
+    animation: productFloat 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+  @keyframes productFloat {
+    from { opacity: 0; transform: translateY(60px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .jar-svg {
+    width: clamp(260px, 28vw, 420px);
+    height: auto;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.18));
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: gentleFloat 6s ease-in-out infinite 1.4s;
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(1.5deg); }
+  }
+  .jar-svg:hover {
+    transform: scale(1.04) translateY(-10px);
+    animation-play-state: paused;
+  }
+
+  .leaf-left, .leaf-right {
+    position: absolute;
+    z-index: 5;
+    animation: leafReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+  .leaf-left { left: 6%; bottom: 18%; }
+  .leaf-right { right: 8%; top: 30%; }
+  @keyframes leafReveal {
+    from { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .leaf-left svg { animation: leafSway 8s ease-in-out infinite; }
+  .leaf-right svg { animation: leafSway 7s ease-in-out infinite 1s reverse; }
+  @keyframes leafSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  .hero-label {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .hero-label p {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .hero-label h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--charcoal);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 1s ease 1.5s both;
+  }
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--green);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    padding: 0 40px;
+  }
+  .marquee-dot {
+    color: rgba(255,255,255,0.4);
+    margin: 0 10px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* FEATURES */
+  .features {
+    background: var(--cream);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+  }
+  .feature-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .feature-card.visible { opacity: 1; transform: translateY(0); }
+  .feature-card:nth-child(2) { transition-delay: 0.1s; }
+  .feature-card:nth-child(3) { transition-delay: 0.2s; }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 300;
+    color: rgba(45,110,62,0.12);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    letter-spacing: 0.03em;
+  }
+  .feature-desc {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* PRODUCTS */
+  .products-section {
+    padding: 100px 80px;
+    background: var(--sky);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .view-all {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    text-decoration: none;
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .view-all:hover { opacity: 0.6; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+  }
+  .product-card.visible { opacity: 1; transform: translateY(0); }
+  .product-card:nth-child(2) { transition-delay: 0.12s; }
+  .product-card:nth-child(3) { transition-delay: 0.24s; }
+  .product-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-bg-1 { background: linear-gradient(135deg, #c8dff0, #a8c8e0); }
+  .product-img-bg-2 { background: linear-gradient(135deg, #e8f4e8, #c8e4c8); }
+  .product-img-bg-3 { background: linear-gradient(135deg, #f0e8d8, #e0d0c0); }
+
+  .product-jar {
+    width: 60%;
+    height: auto;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .product-card:hover .product-jar { transform: translateY(-12px) scale(1.06); }
+
+  .product-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--green);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .product-info { padding: 20px 24px 24px; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--green-dark);
+  }
+  .add-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--green);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .add-btn:hover { background: var(--green-dark); transform: scale(1.1); }
+  .add-btn svg { width: 14px; height: 14px; }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    padding: 140px 80px;
+    background: var(--green-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .philo-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease;
+  }
+  .philo-left.visible { opacity: 1; transform: translateX(0); }
+  .philo-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 24px;
+  }
+  .philo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 300;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  .philo-text {
+    font-size: 13px;
+    line-height: 2;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    margin-bottom: 40px;
+  }
+  .philo-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .philo-btn:hover { background: white; color: var(--green-dark); border-color: white; }
+
+  .philo-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s ease 0.2s;
+  }
+  .philo-right.visible { opacity: 1; transform: translateX(0); }
+
+  .philo-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 32px 24px;
+    border-radius: 4px;
+  }
+  .philo-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .philo-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: white;
+  }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: white; }
+  .footer-copy {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .parallax-jar { will-change: transform; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="nav-brand">VERA</a>
+  <div class="nav-right">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <span class="nav-profile">Profile</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">NOURISH</div>
+
+  <div class="leaf-left">
+    <svg width="120" height="280" viewBox="0 0 120 280" fill="none">
+      <path d="M60 280 C60 280 10 200 10 120 C10 40 60 0 60 0 C60 0 110 40 110 120 C110 200 60 280 60 280Z" fill="#2d6e3e" opacity="0.7"/>
+      <line x1="60" y1="10" x2="60" y2="270" stroke="#1a4a28" stroke-width="1.5" opacity="0.4"/>
+      <line x1="60" y1="80" x2="30" y2="120" stroke="#1a4a28" stroke-width="1" opacity="0.3"/>
+      <line x1="60" y1="120" x2="85" y2="155" stroke="#1a4a28" stroke-width="1" opacity="0.3"/>
+      <line x1="60" y1="160" x2="35" y2="195" stroke="#1a4a28" stroke-width="1" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="leaf-right">
+    <svg width="80" height="180" viewBox="0 0 80 180" fill="none" style="transform:rotate(25deg)">
+      <path d="M40 180 C40 180 5 130 5 75 C5 25 40 0 40 0 C40 0 75 25 75 75 C75 130 40 180 40 180Z" fill="#2d6e3e" opacity="0.5"/>
+      <line x1="40" y1="5" x2="40" y2="175" stroke="#1a4a28" stroke-width="1" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-product parallax-jar">
+    <svg class="jar-svg" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="150" cy="90" rx="110" ry="14" fill="rgba(0,0,0,0.08)"/>
+      <rect x="50" y="30" width="200" height="68" rx="12" fill="#2a2d35"/>
+      <rect x="58" y="34" width="184" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+      <rect x="44" y="90" width="212" height="18" rx="4" fill="#1e2028"/>
+      <rect x="30" y="106" width="240" height="200" rx="20" fill="#2d6e3e"/>
+      <rect x="38" y="115" width="18" height="170" rx="9" fill="rgba(255,255,255,0.09)"/>
+      <ellipse cx="150" cy="115" rx="80" ry="8" fill="rgba(255,255,255,0.08)"/>
+      <rect x="55" y="130" width="190" height="130" rx="8" fill="rgba(255,255,255,0.1)"/>
+      <rect x="60" y="135" width="180" height="120" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <text x="150" y="168" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="300" letter-spacing="8" fill="white" opacity="0.95">VERA</text>
+      <text x="150" y="192" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="400" letter-spacing="4" fill="rgba(255,255,255,0.7)">SKIN</text>
+      <text x="150" y="212" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="20" font-weight="300" letter-spacing="4" fill="white" opacity="0.9">NOURISH</text>
+      <line x1="90" y1="225" x2="210" y2="225" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+      <text x="150" y="238" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="7" font-weight="300" letter-spacing="2" fill="rgba(255,255,255,0.5)">BY GREEN EARTH · 50ML</text>
+      <ellipse cx="150" cy="310" rx="100" ry="10" fill="rgba(0,0,0,0.12)"/>
+    </svg>
+  </div>
+
+  <div class="hero-label">
+    <p>New Collection 2025</p>
+    <h2>Vera Skin Nourish — Agave Extract</h2>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">100% Natural</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Dermatologically Tested</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cruelty Free</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Vegan Formula</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Sustainable Packaging</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Green Earth Certified</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">100% Natural</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Dermatologically Tested</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cruelty Free</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Vegan Formula</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Sustainable Packaging</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Green Earth Certified</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-num">01</div>
+    <div class="feature-title">Deep Hydration</div>
+    <p class="feature-desc">Our proprietary Agave Extract complex penetrates 7 layers deep, delivering lasting moisture that transforms dry skin into a dewy, luminous canvas.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-num">02</div>
+    <div class="feature-title">Botanical Repair</div>
+    <p class="feature-desc">Infused with Green Centella and Sea Fennel, VERA rebuilds your skin barrier, reducing redness and sensitivity with every application.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-num">03</div>
+    <div class="feature-title">Visible Glow</div>
+    <p class="feature-desc">Vitamin C complex and Pearl Extract work synergistically to brighten, even skin tone and reveal your skin's natural radiance within 14 days.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="section-header">
+    <div>
+      <p class="section-subtitle">Our Bestsellers</p>
+      <h2 class="section-title">Shop<br><em>Collection</em></h2>
+    </div>
+    <a href="#" class="view-all">View All</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img product-img-bg-1">
+        <svg class="product-jar" viewBox="0 0 200 240" fill="none">
+          <ellipse cx="100" cy="70" rx="72" ry="10" fill="rgba(0,0,0,0.06)"/>
+          <rect x="36" y="20" width="128" height="52" rx="8" fill="#2a2d35"/>
+          <rect x="30" y="66" width="140" height="14" rx="3" fill="#1e2028"/>
+          <rect x="22" y="78" width="156" height="138" rx="14" fill="#2d6e3e"/>
+          <rect x="42" y="90" width="116" height="90" rx="5" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+          <text x="100" y="120" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="18" letter-spacing="5" fill="white" opacity="0.9">VERA</text>
+          <text x="100" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="3" fill="rgba(255,255,255,0.6)">NOURISH</text>
+          <text x="100" y="155" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6" letter-spacing="2" fill="rgba(255,255,255,0.4)">50ML</text>
+          <ellipse cx="100" cy="218" rx="66" ry="7" fill="rgba(0,0,0,0.08)"/>
+        </svg>
+        <div class="product-badge">Bestseller</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Skin Nourish</div>
+        <div class="product-desc">Agave Extract · Deep Moisture</div>
+        <div class="product-footer">
+          <span class="product-price">$64</span>
+          <button class="add-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img product-img-bg-2">
+        <svg class="product-jar" viewBox="0 0 200 240" fill="none">
+          <rect x="36" y="20" width="128" height="52" rx="8" fill="#3a3530"/>
+          <rect x="30" y="66" width="140" height="14" rx="3" fill="#2a2520"/>
+          <rect x="22" y="78" width="156" height="138" rx="14" fill="#8fbc8f"/>
+          <rect x="42" y="90" width="116" height="90" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <text x="100" y="120" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="18" letter-spacing="5" fill="white" opacity="0.95">VERA</text>
+          <text x="100" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="3" fill="rgba(255,255,255,0.7)">GLOW</text>
+          <text x="100" y="155" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6" letter-spacing="2" fill="rgba(255,255,255,0.45)">30ML</text>
+          <ellipse cx="100" cy="218" rx="66" ry="7" fill="rgba(0,0,0,0.08)"/>
+        </svg>
+        <div class="product-badge">New</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Radiance Glow</div>
+        <div class="product-desc">Vitamin C · Pearl Extract</div>
+        <div class="product-footer">
+          <span class="product-price">$58</span>
+          <button class="add-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img product-img-bg-3">
+        <svg class="product-jar" viewBox="0 0 200 240" fill="none">
+          <rect x="36" y="20" width="128" height="52" rx="8" fill="#4a3f35"/>
+          <rect x="30" y="66" width="140" height="14" rx="3" fill="#3a2f25"/>
+          <rect x="22" y="78" width="156" height="138" rx="14" fill="#c8a882"/>
+          <rect x="42" y="90" width="116" height="90" rx="5" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"/>
+          <text x="100" y="120" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="18" letter-spacing="5" fill="white" opacity="0.95">VERA</text>
+          <text x="100" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="3" fill="rgba(255,255,255,0.7)">REPAIR</text>
+          <text x="100" y="155" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6" letter-spacing="2" fill="rgba(255,255,255,0.45)">40ML</text>
+          <ellipse cx="100" cy="218" rx="66" ry="7" fill="rgba(0,0,0,0.08)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Barrier Repair</div>
+        <div class="product-desc">Centella · Sea Fennel</div>
+        <div class="product-footer">
+          <span class="product-price">$72</span>
+          <button class="add-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="philo-left">
+    <p class="philo-label">Our Philosophy</p>
+    <h2 class="philo-title">Where Nature<br><em>Meets Science</em></h2>
+    <p class="philo-text">At VERA, we believe that the most powerful skincare ingredients come from the earth itself. Every formula is crafted with precision — blending ancient botanical wisdom with modern dermatological science to deliver results you can see and feel.</p>
+    <a href="#" class="philo-btn">Discover Our Story</a>
+  </div>
+  <div class="philo-right">
+    <div class="philo-stat">
+      <div class="philo-stat-num">98%</div>
+      <div class="philo-stat-label">Natural Ingredients</div>
+    </div>
+    <div class="philo-stat">
+      <div class="philo-stat-num">14</div>
+      <div class="philo-stat-label">Days to Visible Results</div>
+    </div>
+    <div class="philo-stat">
+      <div class="philo-stat-num">50k+</div>
+      <div class="philo-stat-label">Happy Customers</div>
+    </div>
+    <div class="philo-stat">
+      <div class="philo-stat-num">0</div>
+      <div class="philo-stat-label">Harmful Chemicals</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">VERA</div>
+  <ul class="footer-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Vera Skincare. All rights reserved.</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.feature-card, .product-card, .philo-left, .philo-right').forEach(el => observer.observe(el));
+
+  const jar = document.querySelector('.parallax-jar');
+  const bgText = document.querySelector('.hero-bg-text');
+  document.addEventListener('mousemove', e => {
+    const dx = (e.clientX / window.innerWidth - 0.5) * 24;
+    const dy = (e.clientY / window.innerHeight - 0.5) * 16;
+    jar.style.transform = `translate(${dx * 0.5}px, ${dy * 0.5}px)`;
+    bgText.style.transform = `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy * 0.8}px))`;
+  });
+
+  document.querySelectorAll('a, button, .product-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%, -50%) scale(1.7)'; ring.style.opacity = '0.4'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%, -50%) scale(1)'; ring.style.opacity = '0.6'; });
+  });
+</script>
+</body>
+</html>s
